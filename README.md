@@ -368,17 +368,18 @@ flowchart TD
   A["Gmail: PDF lub DOCX"] --> B["kancelaria-mail: pobranie i kontrola kopii"]
   B --> C["inbox / dokumenty do obsługi"]
   C --> D["kancelaria-inbox: tekst i ewentualny OCR"]
-  D --> E{"Czy dane wskazują jedną sprawę?"}
+  D --> E{"Czy dokument dotyczy zarejestrowanej sprawy?"}
   D -->|Błąd odczytu| X["Plik zostaje w inbox. Raport błędu"]
   E -->|Tak| F["Oryginał i Markdown w aktach oraz wpis w SQLite"]
-  E -->|Nie| G["do-zatwierdzenia / kolejka decyzji"]
-  G -.-> H["Po całej partii: opcjonalny e-mail od rutyny"]
-  G --> I{"Decyzja prawnika w Hermesie"}
-  I -->|Wskaż lub załóż sprawę| F
+  E -->|Nie| G["Decyzja prawnika o założeniu nowej sprawy"]
+  E -->|Nie wiadomo| I["Weryfikacja przez prawnika"]
+  G -->|Założono sprawę| F
+  I -->|Wskazano sprawę| F
+  G -->|Odrzuć| J
   I -->|Odrzuć| J["odrzucone / zachowana para plików"]
 ```
 
-Linia przerywana oznacza osobną funkcję do skonfigurowania. Żaden z dołączonych skilli nie wysyła powiadomień. Instalacja nie uruchamia harmonogramu.
+Instalacja nie uruchamia harmonogramu.
 
 <a id="pakiety"></a>
 ### 2. Gotowe skille i ćwiczenia
