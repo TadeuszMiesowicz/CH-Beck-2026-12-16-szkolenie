@@ -1,0 +1,16 @@
+*.db*
+*.sqlite*
+.data/
+.env*
+*.log
+.DS_Store
+.obsidian/
+__pycache__/
+.venv/
+inbox/
+sprawy/
+do-zatwierdzenia/
+odrzucone/
+Kancelaria-Szkolenie/
+*.zip
+!downloads/*.zip
